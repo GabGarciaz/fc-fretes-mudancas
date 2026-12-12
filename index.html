@@ -16,7 +16,7 @@
 <style>
 :root{--dk:#062B17;--dk2:#0E4A27;--g:#22C55E;--g2:#15803D;--lime:#C6F432;--bg:#F4F8F5;--tx:#0B1F14;--mut:#3D5246;--line:#DDE8E0;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;overflow-x:clip}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;scroll-behavior:smooth}
 body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--tx);background:var(--bg);overflow-x:clip}
 img{display:block;max-width:100%}
 a{color:inherit}
@@ -194,6 +194,7 @@ footer{background:var(--dk);color:#C7E9D3;padding:64px 0 28px}
 .fbot{margin-top:48px;padding-top:20px;border-top:1px solid #14522E;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:#8FBFA0}
 .float{position:fixed;right:24px;bottom:24px;z-index:60;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--g);box-shadow:0 12px 30px rgba(6,43,23,.35);transition:transform .3s var(--ease)}
 .float:hover{transform:scale(1.1)}
+.prev{position:fixed;left:16px;bottom:16px;z-index:60;padding:8px 14px;border-radius:999px;background:rgba(6,43,23,.88);color:#D1FAE5;font-size:12px;font-weight:600;backdrop-filter:blur(8px)}
 
 /* RESPONSIVO */
 @media (max-width:960px){
@@ -235,7 +236,7 @@ footer{background:var(--dk);color:#C7E9D3;padding:64px 0 28px}
 <header class="nav" id="nav">
 <div class="wrap">
 <a class="logo" href="#topo"><b class="d">F&amp;C</b><span class="d">Fretes e<br>Mudanças</span></a>
-<nav class="links"><a href="#servicos">Serviços</a><a href="#orcamento">Orçamento</a><a href="#onde">Onde atendemos</a><a href="#como">Como funciona</a></nav>
+<nav class="links"><a href="#servicos">Serviços</a><a href="#onde">Onde atendemos</a><a href="#como">Como funciona</a></nav>
 <a class="btn navcta pu" href="https://wa.me/5521989779145" target="_blank" rel="noopener">Pedir orçamento</a>
 </div>
 </header>
@@ -247,7 +248,6 @@ footer{background:var(--dk);color:#C7E9D3;padding:64px 0 28px}
 <div>
 <div class="badge w" style="animation-delay:.05s"><span class="dot"><i></i><i></i></span>Atendendo agora em todo o Rio</div>
 <h1 class="h1 d"><span class="w" style="animation-delay:.15s">Frete</span> <span class="w" style="animation-delay:.25s">rápido</span> <span class="w" style="animation-delay:.35s">e</span> <span class="w hl" style="animation-delay:.5s">sem enrolação</span> <span class="w" style="animation-delay:.65s">no</span> <span class="w" style="animation-delay:.75s">Rio.</span></h1>
-<div class="rot w" style="animation-delay:.9s">pra sua <span class="box"><span class="tk d"><span>casa nova.</span><span>loja.</span><span>empresa.</span><span>geladeira.</span></span></span></div>
 <p class="lead w" style="animation-delay:1s">Mudanças residenciais, comerciais e cargas no caminhão baú. Chama no WhatsApp e recebe o orçamento na hora.</p>
 <div class="ctas w" style="animation-delay:1.15s">
 <a class="btn wa1 pu" href="https://wa.me/5521989779145" target="_blank" rel="noopener"><span class="ico" style="background:var(--dk)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c.3 1.8 2.3 4 4.4 4.6l1.2-1.1 1.9.8"/></svg></span><span><small>Chamar no WhatsApp</small><strong class="d">21 98977-9145</strong></span></a>
@@ -256,8 +256,6 @@ footer{background:var(--dk);color:#C7E9D3;padding:64px 0 28px}
 </div>
 <div class="visual" id="visual">
 <div class="truck"><img class="kb" src="img/caminhao.jpg" alt="Caminhão baú da F&amp;C" fetchpriority="high"><div class="tint"></div><div class="brand"><b class="d">F&amp;C</b><span>FRETES E MUDANÇAS</span></div></div>
-<div class="toast"><span class="ico" style="background:var(--g);border-radius:50%;width:40px;height:40px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#062B17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg></span><span><small>WhatsApp · agora</small><p>"Oi! Quero orçamento pra mudança de 2 quartos na Tijuca"</p></span></div>
-<div class="chip chip-a" data-depth="18"><span class="av"><img src="img/casal.jpg" alt=""><img src="img/equipe-sofa.jpg" alt="" style="object-position:80% 50%"><img src="img/carga.jpg" alt="" style="object-position:65% 50%"></span><span><b>Mudança sem estresse</b><small>equipe cuidando de tudo</small></span></div>
 <div class="chip chip-b" data-depth="-14">Baú fechado: carga protegida</div>
 </div>
 </div>
@@ -272,28 +270,9 @@ footer{background:var(--dk);color:#C7E9D3;padding:64px 0 28px}
 <article class="card big" data-r><img src="img/casal.jpg" alt="Casal carregando caixas da mudança" loading="lazy" style="object-position:40% 50%"><span class="tag">O mais pedido</span><div class="txt"><h3 class="d">Mudanças residenciais e comerciais</h3><p>Casa, apartamento, loja ou escritório. Seus móveis protegidos do começo ao fim.</p></div></article>
 <article class="card" data-r style="transition-delay:.1s"><img src="img/carga.jpg" alt="Carrinho cheio de caixas" loading="lazy" style="object-position:65% 60%"><div class="txt"><h3 class="d">Transporte de cargas</h3><p>Mercadorias, compras grandes e entregas pelo Rio.</p></div></article>
 <article class="card" data-r style="transition-delay:.2s"><img src="img/estrada.jpg" alt="Caminhão na estrada ao pôr do sol" loading="lazy" style="object-position:50% 45%"><div class="txt"><h3 class="d">Rapidez e segurança</h3><p>Horário combinado e cuidado em cada caixa.</p></div></article>
-<div class="promo" data-r style="transition-delay:.3s"><div><div class="t d">Não sabe o tamanho do caminhão que precisa?</div><p>Conta o que vai levar que a gente resolve pra você.</p></div><a href="#orcamento">Simular orçamento <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C6F432" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<div class="promo" data-r style="transition-delay:.3s"><div><div class="t d">Não sabe o tamanho do caminhão que precisa?</div><p>Conta o que vai levar que a gente resolve pra você.</p></div><a href="https://wa.me/5521989779145" target="_blank" rel="noopener">Falar no WhatsApp <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C6F432" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 </div>
 
-<div class="sim" id="orcamento" data-r>
-<div>
-<div class="eyebrow">Orçamento em 10 segundos</div>
-<h2 class="h2 d">Monta o pedido e manda no WhatsApp.</h2>
-<p style="margin:16px 0 0;font-size:17px;line-height:1.55;color:#C7E9D3">Toca nas opções: a mensagem já vai pronta pra F&amp;C.</p>
-<div class="lbl">O que você precisa?</div>
-<div class="opts" id="svc"><button class="opt" data-v="mudança" aria-pressed="true">Mudança</button><button class="opt" data-v="frete" aria-pressed="false">Frete</button><button class="opt" data-v="carga" aria-pressed="false">Carga</button></div>
-<div class="lbl">Tamanho</div>
-<div class="opts sz" id="size"><button class="opt" data-v="poucos itens" aria-pressed="false">Poucos itens</button><button class="opt" data-v="quitinete" aria-pressed="false">Quitinete</button><button class="opt" data-v="2 quartos" aria-pressed="true">2 quartos</button><button class="opt" data-v="casa / 3+ quartos" aria-pressed="false">Casa / 3+ quartos</button></div>
-</div>
-<div>
-<div class="phone"><div class="screen">
-<div class="chat-top"><b class="d">F&amp;C</b><span><span style="display:block;font-size:15px;font-weight:700">F&amp;C Fretes e Mudanças</span><span style="display:block;font-size:12px;color:#BBF7D0">online</span></span></div>
-<div class="chat"><div class="bub bin">Olá! Bem-vindo à F&amp;C. Como podemos ajudar?</div><div class="bub out" id="msg"></div><div class="typing"><i></i><i></i><i></i></div></div>
-<a class="send pu" id="send" href="https://wa.me/5521989779145" target="_blank" rel="noopener">Enviar no WhatsApp</a>
-</div></div>
-</div>
-</div>
-</div>
 </section>
 
 <section class="sec" id="onde">
@@ -319,7 +298,6 @@ footer{background:var(--dk);color:#C7E9D3;padding:64px 0 28px}
 <div style="text-align:center" data-r><div class="eyebrow">Simples assim</div><h2 class="h2 d">Como funciona em <span style="color:#16A34A">3 passos</span></h2></div>
 <div class="steps">
 <div class="road"></div>
-<div class="mini" id="mini"><svg width="72" height="46" viewBox="0 0 56 36" aria-hidden="true"><rect x="2" y="4" width="32" height="22" rx="4" fill="#22C55E"/><text x="7" y="19" font-family="Inter" font-size="9" font-weight="800" fill="#062B17">F&amp;C</text><path d="M34 12h10l8 8v6H34z" fill="#062B17"/><circle cx="12" cy="29" r="5" fill="#062B17"/><circle cx="44" cy="29" r="5" fill="#062B17"/></svg></div>
 <div class="steps-grid">
 <div class="step" data-r><span class="n d">1</span><div><h3 class="d">Você chama no WhatsApp</h3><p>Conta o que precisa levar, de onde e para onde.</p></div></div>
 <div class="step" data-r style="transition-delay:.12s"><span class="n d">2</span><div><h3 class="d">Recebe seu orçamento</h3><p>Preço claro, sem compromisso e sem surpresa.</p></div></div>
@@ -329,20 +307,6 @@ footer{background:var(--dk);color:#C7E9D3;padding:64px 0 28px}
 </div>
 </section>
 
-<section class="gal" aria-label="Fotos do trabalho">
-<div class="track">
-<img src="img/carregando.jpg" alt="Caminhão sendo carregado" loading="lazy" style="width:380px">
-<img src="img/equipe-sofa.jpg" alt="Equipe carregando sofá" loading="lazy" style="width:300px;object-position:78% 60%">
-<img src="img/casal.jpg" alt="Casal com caixas" loading="lazy" style="width:420px">
-<img src="img/descarregando.jpg" alt="Descarregando o baú" loading="lazy" style="width:360px;object-position:40% 60%">
-<img src="img/carga.jpg" alt="Caixas no carrinho" loading="lazy" style="width:340px;object-position:70% 60%">
-<img src="img/carregando.jpg" alt="" loading="lazy" style="width:380px">
-<img src="img/equipe-sofa.jpg" alt="" loading="lazy" style="width:300px;object-position:78% 60%">
-<img src="img/casal.jpg" alt="" loading="lazy" style="width:420px">
-<img src="img/descarregando.jpg" alt="" loading="lazy" style="width:360px;object-position:40% 60%">
-<img src="img/carga.jpg" alt="" loading="lazy" style="width:340px;object-position:70% 60%">
-</div>
-</section>
 
 <div class="wrap">
 <section class="cta" data-r>
@@ -362,47 +326,25 @@ footer{background:var(--dk);color:#C7E9D3;padding:64px 0 28px}
 <div class="wrap">
 <div class="fgrid">
 <div><a class="logo" href="#topo"><b class="d">F&amp;C</b><span class="d">Fretes e<br>Mudanças</span></a><p style="margin:16px 0 0;line-height:1.6">Seu transporte com segurança e agilidade.</p></div>
-<div class="fcol"><b>Links rápidos</b><a href="#servicos">O que a gente faz</a><a href="#orcamento">Simular orçamento</a><a href="#onde">Onde atendemos</a><a href="#como">Como funciona</a></div>
+<div class="fcol"><b>Links rápidos</b><a href="#servicos">O que a gente faz</a><a href="#onde">Onde atendemos</a><a href="#como">Como funciona</a></div>
 <div class="fcol"><b>Contato</b><a href="https://wa.me/5521989779145" target="_blank" rel="noopener">21 98977-9145</a><a href="https://wa.me/5521981939593" target="_blank" rel="noopener">21 98193-9593</a><span>Rio de Janeiro: todos os bairros, menos Baixada Fluminense</span></div>
 </div>
 <div class="fbot"><span>© 2026 F&amp;C Fretes e Mudanças. Todos os direitos reservados.</span><span>Feito no Rio de Janeiro</span></div>
 </div>
 </footer>
 
+<div class="prev">Prévia de layout · versão final em desenvolvimento</div>
 <a class="float pu" href="https://wa.me/5521989779145" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#062B17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c.3 1.8 2.3 4 4.4 4.6l1.2-1.1 1.9.8"/></svg></a>
 
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
 <script>
 (function(){
 var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// rolagem suave (Lenis) quando disponível
-window.addEventListener('load', function(){
-  if (reduce || !window.Lenis) return;
-  try {
-    var lenis = new Lenis({ duration: 1.15, smoothWheel: true });
-    function raf(t){ lenis.raf(t); requestAnimationFrame(raf); }
-    requestAnimationFrame(raf);
-    document.querySelectorAll('a[href^="#"]').forEach(function(a){
-      a.addEventListener('click', function(e){
-        var el = document.querySelector(a.getAttribute('href'));
-        if (el){ e.preventDefault(); lenis.scrollTo(el, { offset: -70 }); }
-      });
-    });
-  } catch(e){}
-});
 
 // nav muda ao rolar
 var nav = document.getElementById('nav');
 function onScroll(){
   nav.classList.toggle('sc', scrollY > 40);
-  // caminhãozinho dos 3 passos acompanha a rolagem
-  var sec = document.getElementById('como'), mini = document.getElementById('mini');
-  if (sec && mini){
-    var r = sec.getBoundingClientRect(), vh = innerHeight;
-    var p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height * .3)));
-    mini.style.left = (16 + p * 68) + '%';
-  }
 }
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
@@ -412,35 +354,6 @@ var io = new IntersectionObserver(function(es){
 }, { threshold: .15, rootMargin: '0px 0px -40px 0px' });
 document.querySelectorAll('[data-r]').forEach(function(el){ io.observe(el); });
 
-// parallax dos chips do hero com o mouse
-var vis = document.getElementById('visual');
-if (vis && !reduce && matchMedia('(pointer:fine)').matches){
-  addEventListener('mousemove', function(e){
-    var x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
-    vis.querySelectorAll('[data-depth]').forEach(function(c){
-      var d = +c.dataset.depth; c.style.transform = 'translate(' + (x * d) + 'px,' + (y * d) + 'px)';
-    });
-  });
-}
-
-// simulador de orçamento
-var state = { svc: 'mudança', size: '2 quartos' };
-var msg = document.getElementById('msg'), send = document.getElementById('send');
-function render(){
-  var t = 'Olá, F&C! Quero um orçamento de ' + state.svc + ' (' + state.size + '). Saindo de [bairro] para [bairro].';
-  msg.classList.add('chg');
-  setTimeout(function(){ msg.textContent = t; msg.classList.remove('chg'); }, 180);
-  send.href = 'https://wa.me/5521989779145?text=' + encodeURIComponent(t);
-}
-function group(id, key){
-  var box = document.getElementById(id);
-  box.addEventListener('click', function(e){
-    var b = e.target.closest('.opt'); if (!b) return;
-    box.querySelectorAll('.opt').forEach(function(o){ o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
-    state[key] = b.dataset.v; render();
-  });
-}
-group('svc', 'svc'); group('size', 'size'); render();
 })();
 </script>
 </body>
